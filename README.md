@@ -8,9 +8,9 @@
 
 Installs and configures the complete Android CLI toolchain:
 * **JDK 21 LTS:** Installs `openjdk-21-jdk` for Android Gradle builds.
-* **Android SDK:** Downloads Google's standalone Command-Line Tools into `~/Android/Sdk/cmdline-tools/latest`, accepts licenses, and installs `platform-tools` (`adb`), `platforms;android-36`, `build-tools;36.0.0`, and `build-tools;34.0.0`.
-* **Daily CLI Tooling:** Installs `gradle`, `scrcpy` (low-RAM phone mirroring), `entr` (auto-rebuild on save), and `pidcat` (filtered app logs).
-* **Shell Environment:** Adds `ANDROID_HOME` and SDK binary paths to `~/.zshrc` and `~/.bashrc`.
+* **Android SDK (Copy-Paste Safe):** Assembles the Google repository URL dynamically at runtime so clipboard auto-linkers cannot corrupt the download link, installs Command-Line Tools into `~/Android/Sdk/cmdline-tools/latest`, accepts all licenses, and installs `platform-tools` (`adb`), `platforms;android-36`, `build-tools;36.0.0`, and `build-tools;34.0.0`.
+* **Daily CLI Tooling:** Installs `gradle`, `scrcpy` (low-RAM phone mirroring), `entr` (auto-rebuild on save), and `pidcat` (filtered app logs, with automatic fallback to `adb logcat --pid`).
+* **Shell Environment:** Appends `ANDROID_HOME` and SDK binary paths to both `~/.zshrc` and `~/.bashrc`.
 
 ### How to Run
 ```bash
@@ -26,6 +26,7 @@ source ~/.zshrc
 Scaffolds a complete, self-contained **Kotlin + Jetpack Compose + Material 3 + ViewModel** project targeting **Android API 36** (`minSdk = 24`):
 * **Java 21 Lock:** Pins `org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64` in `gradle.properties` so system Java updates won't break builds.
 * **8 GB RAM Tuning:** Caps Gradle (`1536m`) and Kotlin compiler (`1024m`) heap sizes and limits worker threads (`workers.max=2`) to prevent out-of-memory freezes.
+* **Manifest Merger Protection:** Generates `AndroidManifest.xml` via Base64 decoding before injecting the app name, guaranteeing pure ASCII bytes and preventing copy-paste corruption of `xmlns:android` namespace attributes.
 * **Starter Architecture:** Generates `MainViewModel.kt` (business logic via `StateFlow`) and `MainActivity.kt` (declarative Compose UI) plus a `.gitignore` and Gradle wrapper (`8.10.2`).
 * **Built-In Task Runner (`./dev.sh`):** Generates a daily-driver control script inside every new project folder.
 
