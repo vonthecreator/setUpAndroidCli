@@ -39,15 +39,24 @@ plugins {
 }
 EOF
 
-
+# 3. Locked Java 21 + 8GB Pixelbook RAM & CPU limits
 cat << 'EOF' > gradle.properties
 android.useAndroidX=true
 kotlin.code.style=official
 org.gradle.java.home=/usr/lib/jvm/java-21-openjdk-amd64
+
+# Cap Gradle & Kotlin compiler RAM so ChromeOS/Debian never freezes
+org.gradle.jvmargs=-Xmx1536m -XX:MaxMetaspaceSize=512m -XX:+HeapDumpOnOutOfMemoryError
+kotlin.daemon.jvm.options=-Xmx1024m
+
+# Speed up builds without spawning excessive parallel threads on a dual-core i5/i7
+org.gradle.daemon=true
+org.gradle.caching=true
+org.gradle.parallel=false
+org.gradle.workers.max=2
 EOF
 
-
-# 3. App module build configuration (API 36)
+# 4. App module build configuration (API 36)
 cat << EOF > app/build.gradle.kts
 plugins {
     id("com.android.application")
@@ -81,12 +90,12 @@ dependencies {
 }
 EOF
 
-# 4. AndroidManifest.xml
-cat << 'EOF' > app/src/main/AndroidManifest.xml
+# 5. AndroidManifest.xml
+cat << EOF > app/src/main/AndroidManifest.xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://android.com">
     <application
-        android:label="My App"
+        android:label="$APP_NAME"
         android:theme="@style/Theme.AppCompat.Light.DarkActionBar">
         <activity
             android:name=".MainActivity"
@@ -100,7 +109,7 @@ cat << 'EOF' > app/src/main/AndroidManifest.xml
 </manifest>
 EOF
 
-# 5. Minimal Kotlin MainActivity
+# 6. Minimal Kotlin MainActivity
 cat << EOF > "app/src/main/java/$PKG_PATH/MainActivity.kt"
 package $PKG_NAME
 
@@ -121,7 +130,7 @@ class MainActivity : AppCompatActivity() {
 }
 EOF
 
-# 6. Generate Gradle Wrapper (requires 'gradle' installed via apt, or copy gradlew from an existing project)
+# 7. Generate Gradle Wrapper
 if command -v gradle &> /dev/null; then
     gradle wrapper --gradle-version 8.10.2
 fi
