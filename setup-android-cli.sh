@@ -3,7 +3,7 @@ set -e
 
 # 1. Install Java (JDK 21 is recommended for modern Android Gradle builds) and utilities
 sudo apt-get update
-sudo apt-get install -y openjdk-25-jdk wget unzip curl
+sudo apt-get install -y openjdk-25-jdk wget unzip curl gradle scrcpy entr pidcat
 
 # 2. Define SDK paths
 export ANDROID_HOME="$HOME/Android/Sdk"
