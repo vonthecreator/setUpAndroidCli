@@ -1,4 +1,4 @@
-# setUpAnroidCli
+# setUpAndroidCli
 
 **XYZ Labs** headless Android development stack for Debian Linux (tuned for 8 GB RAM machines such as a 2017 Pixelbook running Crostini). Build, deploy, mirror, and debug modern **Kotlin + Jetpack Compose** apps targeting **Android API 36** directly from the terminal—without Android Studio.
 
