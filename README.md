@@ -1,4 +1,4 @@
-# setUpAndroidCli
+# setUpAnroidCli
 
 **XYZ Labs** headless Android development stack for Debian Linux (tuned for 8 GB RAM machines such as a 2017 Pixelbook running Crostini). Build, deploy, mirror, and debug modern **Kotlin + Jetpack Compose** apps targeting **Android API 36** directly from the terminal—without Android Studio.
 
@@ -51,3 +51,21 @@ Inside any generated project folder, use `./dev.sh` to manage your build, deploy
 | `./dev.sh log` | Streams color-coded, filtered logs strictly for your app's package name. |
 | `./dev.sh mirror` | Mirrors your phone screen to your desktop via `scrcpy` with the phone screen turned off. |
 | `./dev.sh stop` | Stops background Gradle daemons to immediately reclaim RAM when finished coding. |
+
+---
+
+## 4. End-to-End Verification
+
+Run this smoke test after setting up a new environment to confirm SDK paths, Gradle wrapper generation, Manifest merging, and Compose compilation all succeed:
+
+```bash
+chmod +x setup-android-cli.sh new-android-app.sh
+./new-android-app.sh TestComposeApp com.xyzlabs.testcompose
+cd TestComposeApp && ./dev.sh build
+```
+
+Once `BUILD SUCCESSFUL` appears, clean up the temporary test folder before committing:
+
+```bash
+cd .. && rm -rf TestComposeApp
+```
